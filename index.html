@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мое Mini App</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body {
+            font-family: sans-serif;
+            text-align: center;
+            padding: 20px;
+            background-color: #f0f0f0;
+        }
+        button {
+            background-color: #0088cc;
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 10px;
+            font-size: 18px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Привет о ГНОМА! 👋 Я разобрался как работает миниприложения</h1>
+    <p>Ваш Telegram ID: <b id="user-id">...</b></p>
+    <button onclick="alert('УТКА ОХУЕННАЯ!!!!')">Нажми меня</button>
+
+    <script>
+        // Инициализируем Mini App
+        let tg = window.Telegram.WebApp;
+        tg.expand(); // Раскрыть на весь экран
+
+        // Показываем ID пользователя из Telegram
+        document.getElementById('user-id').innerText = tg.initDataUnsafe.user?.id || 'Аноним';
+
+        // Кнопка "Закрыть"
+        function closeApp() {
+            tg.close();
+        }
+    </script>
+</body>
+</html>
